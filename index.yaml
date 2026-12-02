@@ -7302,6 +7302,16 @@ entries:
     version: 0.1.0
   coroot-operator:
   - apiVersion: v2
+    appVersion: 1.10.9
+    created: "2026-12-02T19:43:30.529233536Z"
+    description: A Helm chart to deploy the Coroot Operator for Kubernetes
+    digest: 903df8b9def014fc58cab499bcdd7c35048c6c617e25e02cf30057e0ae7841e9
+    name: coroot-operator
+    type: application
+    urls:
+    - https://github.com/coroot/helm-charts/releases/download/coroot-operator-0.10.9/coroot-operator-0.10.9.tgz
+    version: 0.10.9
+  - apiVersion: v2
     appVersion: 1.10.8
     created: "2026-11-17T15:16:11.685964863Z"
     description: A Helm chart to deploy the Coroot Operator for Kubernetes
@@ -9286,4 +9296,4 @@ entries:
     urls:
     - https://github.com/coroot/helm-charts/releases/download/otel-demo-0.1.0/otel-demo-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-17T15:16:11.686431318Z"
+generated: "2026-12-02T19:43:30.529973056Z"
