@@ -5680,6 +5680,9 @@ spec:
               disableBuiltinAlerts:
                 description: Disable all built-in alerting rules on startup.
                 type: boolean
+              disableCloudPricingUpdates:
+                description: Don't download cloud pricing data.
+                type: boolean
               enterpriseEdition:
                 description: Configurations for Coroot Enterprise Edition.
                 properties:
