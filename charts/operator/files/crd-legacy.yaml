@@ -6920,6 +6920,14 @@ spec:
                                 alerts:
                                   description: Notify of alerts.
                                   properties:
+                                    awsOpsAgent:
+                                      properties:
+                                        agent:
+                                          description: AWS Ops Agent name (the integration's default agent is used if empty).
+                                          type: string
+                                        enabled:
+                                          type: boolean
+                                      type: object
                                     enabled:
                                       type: boolean
                                     opsgenie:
@@ -6982,6 +6990,14 @@ spec:
                                 incidents:
                                   description: Notify of incidents (SLO violation).
                                   properties:
+                                    awsOpsAgent:
+                                      properties:
+                                        agent:
+                                          description: AWS Ops Agent name (the integration's default agent is used if empty).
+                                          type: string
+                                        enabled:
+                                          type: boolean
+                                      type: object
                                     enabled:
                                       type: boolean
                                     opsgenie:
@@ -7139,6 +7155,65 @@ spec:
                       notificationIntegrations:
                         description: Notification integrations.
                         properties:
+                          awsOpsAgent:
+                            description: AWS Ops Agent configuration.
+                            properties:
+                              agents:
+                                description: AWS Ops Agent webhooks (each agent is a webhook of an Agent Space). Notifications are routed to an agent by name in the application category settings.
+                                items:
+                                  properties:
+                                    authType:
+                                      description: 'Webhook authentication type: hmac or apiKey (default: hmac).'
+                                      enum:
+                                        - hmac
+                                        - apiKey
+                                      type: string
+                                    name:
+                                      description: Agent name (required).
+                                      type: string
+                                    secret:
+                                      description: Webhook signing secret or API key.
+                                      type: string
+                                    secretSecret:
+                                      description: Secret containing the webhook signing secret or API key.
+                                      properties:
+                                        key:
+                                          description: The key of the secret to select from.  Must be a valid secret key.
+                                          type: string
+                                        name:
+                                          default: ""
+                                          description: |-
+                                            Name of the referent.
+                                            This field is effectively required, but due to backwards compatibility is
+                                            allowed to be empty. Instances of this type with an empty value here are
+                                            almost certainly wrong.
+                                            More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                                          type: string
+                                        optional:
+                                          description: Specify whether the Secret or its key must be defined
+                                          type: boolean
+                                      required:
+                                        - key
+                                      type: object
+                                    webhookURL:
+                                      description: AWS Ops Agent webhook URL (required).
+                                      pattern: ^https?://.+$
+                                      type: string
+                                  required:
+                                    - name
+                                    - webhookURL
+                                  type: object
+                                type: array
+                              alerts:
+                                description: Notify of alerts.
+                                type: boolean
+                              defaultAgent:
+                                description: 'The agent used unless an application category specifies another one (default: "default").'
+                                type: string
+                              incidents:
+                                description: Notify of incidents (SLO violation).
+                                type: boolean
+                            type: object
                           baseURL:
                             description: The URL of Coroot instance (required). Used for generating links in notifications.
                             pattern: ^https?://.+$
