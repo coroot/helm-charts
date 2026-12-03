@@ -6866,6 +6866,9 @@ spec:
                             - id
                           type: object
                         type: array
+                      allowPartial:
+                        description: Show data from the remaining member projects when some of them are unavailable (multi-cluster mode).
+                        type: boolean
                       apiKeys:
                         description: Project API keys, used by agents to send telemetry data (required unless memberProjects or remoteCoroot is set).
                         items:
